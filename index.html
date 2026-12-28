@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Panel de RELIKT</title>
+<meta name="claude:search" content="Panel móvil para publicar los carruseles de RELIKT en Instagram: fotos en orden con un botón que baja las ocho y copia el texto, la canción que toca, y casilla de publicado. Incluye la foto de perfil y la biografía. Fondo negro, cromo y un color por publicación. También: kit de publicación, calendario de contenido.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500&family=Archivo:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#050505;color:#eee;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header,.in{max-width:1000px;margin:auto;padding:28px 18px}
+header{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;align-items:center}
+header img{width:100%;border-radius:50%;border:1px solid #444;display:block}
+h1,h2{font-family:"Grenze Gotisch",serif;font-weight:500;line-height:1.05;margin:0}h1{font-size:46px}h2{font-size:40px}
+p{margin:8px 0;max-width:62ch}section{background:var(--c);color:var(--t)}
+.fotos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -18px;padding:0 18px;scroll-padding:18px}
+figure{flex:0 0 min(74vw,320px);margin:0;scroll-snap-align:start}figure img{width:100%;aspect-ratio:4/5;display:block;background:#111}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.fila b{display:block;font-size:14px}.fila span{white-space:pre-line;overflow-wrap:anywhere}
+button{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid currentColor;background:none;color:inherit;border-radius:4px;cursor:pointer}
+figure button{width:100%;margin-top:8px}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600}input{width:24px;height:24px;accent-color:#111}
+.todo{width:100%;min-height:60px;font-size:18px;background:var(--t);color:var(--c);border:0;margin-top:16px}.nota{min-height:24px;font-size:15px}.tema{font-size:26px;line-height:1.2;font-weight:600}
+ol{padding-left:22px;max-width:62ch}li{margin:6px 0}
+</style></head><body>
+<header><img id="perfil" src="img/perfil.png" alt="R de cromo con una estrella en el hueco"><div><h1>RELIKT</h1><p>Un botón, una canción y a Instagram.</p><button data-f="img/perfil.png" hidden>Guardar foto de perfil</button></div></header>
+<div class="in">
+<div class="fila"><div><b>Nombre</b><span>RELIKT | dark medieval art</span></div><button data-t="RELIKT | dark medieval art">Copiar</button></div>
+<div class="fila"><div><b>Biografía</b><span>Artifacts from a future past.
+Medieval × cyberpunk. Made with AI.</span></div><button data-t="Artifacts from a future past.
+Medieval × cyberpunk. Made with AI.">Copiar</button></div>
+<h2 style="margin-top:28px">Cómo publicar</h2>
+<ol><li>Pulsa el botón de la publicación. Baja las 8 fotos y copia el texto.</li><li>En Instagram, elige las fotos del 1 al 8 y pon el formato 4:5.</li><li>Pega el texto, busca la canción y activa la etiqueta de IA.</li><li>Comparte y marca la casilla aquí.</li></ol></div>
+<main id="m"></main>
+<script>{
+const D=[{"id": "01-rojo", "color": "rojo", "estado": "publicada 2026-12-28", "texto": "RLK—001\nwar never rusts.\n\n#relikt #darkart #medieval #cyberpunk #aiart", "canciones": ["Mobb Deep — Shook Ones, Pt. II", "Kanye West — Black Skinhead", "Travis Scott — SICKO MODE"]}, {"id": "02-azul", "color": "azul", "estado": "publicada 2026-12-28", "texto": "RLK—002\nthe sea keeps its kings.\n\n#relikt #darkart #medieval #cyberpunk #aiart", "canciones": ["GZA — Liquid Swords", "Kendrick Lamar — Swimming Pools (Drank)", "Mobb Deep — Survival of the Fittest"]}, {"id": "03-blanco", "color": "blanco", "estado": "publicada 2026-12-28", "texto": "RLK—003\npray to the machine.\n\n#relikt #darkart #medieval #cyberpunk #aiart", "canciones": ["Kendrick Lamar — HUMBLE.", "Clipse — Grindin'", "Jay-Z — D'Evils"]}, {"id": "04-amarillo", "color": "amarillo", "estado": "aprobada", "fecha": "2027-01-03 20:00", "texto": "RLK—004\ngold is the oldest plague.\n\n#relikt #darkart #medieval #cyberpunk #aiart", "canciones": ["Wu-Tang Clan — C.R.E.A.M.", "A$AP Rocky — Praise The Lord (Da Shine)", "Madvillain — ALL CAPS"]}, {"id": "05-violeta", "color": "violeta", "estado": "aprobada", "fecha": "2027-01-05 20:00", "texto": "RLK—005\nkings drink first.\n\n#relikt #darkart #medieval #cyberpunk #aiart", "canciones": ["Future — Mask Off", "Kanye West — Devil In A New Dress", "Travis Scott — goosebumps"]}, {"id": "06-naranja", "color": "naranja", "estado": "aprobada", "fecha": "2027-01-07 20:00", "texto": "RLK—006\neverything holy was forged.\n\n#relikt #darkart #medieval #cyberpunk #aiart", "canciones": ["DMX — Ruff Ryders' Anthem", "Lil Wayne — Fireman", "Pusha T — If You Know You Know"]}];
+const C={rojo:['#8f0a0d','#fff'],azul:['#0c2a9c','#fff'],blanco:['#e9e8e4','#0a0a0a'],amarillo:['#f2c800','#0a0a0a'],violeta:['#47129a','#fff'],naranja:['#ef6414','#0a0a0a']};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lee=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const hecha=p=>{const v=lee('ok-'+p.id);return v===null?p.estado.startsWith('publicada'):v==='1'};
+D.forEach((p,i)=>p.n=i+1);D.sort((a,b)=>hecha(a)-hecha(b)||a.n-b.n);
+document.getElementById('m').innerHTML=D.map(p=>`<section style="--c:${C[p.color][0]};--t:${C[p.color][1]}"><div class="in"><h2>Publicación ${p.n}, ${p.color}</h2>
+<button class="todo" data-p="${p.id}">Bajar fotos y copiar texto</button><p class="nota" role="status"></p>
+${p.fecha&&!hecha(p)?`<p><b>Cuándo:</b> ${esc(new Date(p.fecha.replace(" ","T")).toLocaleString("es-ES",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))}</p>`:""}
+<div class="fila"><div><b>Canción</b><span class="tema">${esc(p.canciones[0])}</span></div></div>
+<div class="fotos" tabindex="0" aria-label="Fotos de la publicación ${p.n}">${[1,2,3,4,5,6,7,8].map(n=>`<figure><img loading="lazy" src="img/${p.id}-${n}.jpg" alt="Foto ${n} de 8"><button data-f="img/${p.id}-${n}.jpg" hidden>Guardar foto ${n}</button></figure>`).join('')}</div>
+<div class="fila"><div><b>Texto</b><span>${esc(p.texto)}</span></div><button data-t="${esc(p.texto)}">Copiar</button></div>
+<div class="fila"><div><b>Si no está esa canción</b><span>${esc(p.canciones.slice(1).join('\n'))}</span></div></div>
+<label><input type="checkbox" id="ok-${p.id}" ${hecha(p)?'checked':''}>Ya está publicada</label></div></section>`).join('');
+const avisa=(b,t)=>{const o=b.dataset.o??=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1800)};
+let dl=null,ocupado=false;const bajadas={};const espera=t=>new Promise(r=>setTimeout(r,t));
+const listas={};const nombre=(p,n)=>`relikt-${p.id.slice(0,2)}-foto-${n}.jpg`;
+const cargar=p=>listas[p.id]??=Promise.all([1,2,3,4,5,6,7,8].map(async n=>{const r=await fetch(`img/${p.id}-${n}.jpg`);if(!r.ok)throw 0;return new File([await r.blob()],nombre(p,n),{type:'image/jpeg'})})).then(f=>(p.f=f),e=>{delete listas[p.id];throw e});
+const compartir=async(b,p,nota,copia)=>{try{if(!p.f){nota.textContent='Preparando las fotos.';await cargar(p);b.textContent='Listas: pulsa para enviar';nota.textContent='';return}
+ if(navigator.canShare?.({files:p.f})){await navigator.share({files:p.f});nota.textContent=copia+' Pégalo en Instagram.'}
+ else{for(const f of [...p.f].reverse()){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();await espera(300)}nota.textContent='Fotos bajadas. '+copia}}
+ catch(e){nota.textContent=e?.name==='AbortError'?copia+' No se ha enviado nada.':copia+' No ha funcionado. Pulsa otra vez.'}};
+if(!window.claude){document.querySelectorAll('.todo').forEach(b=>b.textContent='Enviar a Instagram');cargar(D[0]).catch(()=>{})}
+const todo=async b=>{if(ocupado)return;const p=D.find(x=>x.id===b.dataset.p),nota=b.nextElementSibling,ya=bajadas[p.id]??=new Set();
+ let copia='Texto copiado.';const c=navigator.clipboard?.writeText(p.texto)??Promise.reject();await c.catch(()=>copia='El texto no se ha copiado: usa su botón Copiar.');
+ if(!dl&&!window.claude)return compartir(b,p,nota,copia);
+ if(!dl){nota.textContent=copia+' Aquí no se pueden bajar las fotos con el botón: mantén el dedo sobre cada una.';return}
+ ocupado=true;if(ya.size===8)ya.clear();
+ try{const fotos=await Promise.all([1,2,3,4,5,6,7,8].map(async n=>{const r=await fetch(`img/${p.id}-${n}.jpg`);if(!r.ok)throw 0;return r.blob()}));
+  // de la 8 a la 1: la galeria ensena primero lo ultimo guardado
+  for(let n=8;n>0;n--){if(ya.has(n))continue;b.textContent=`Bajando ${ya.size+1} de 8`;nota.textContent=copia+' Si te pide permiso, acepta.';
+   const f={filename:`relikt-${p.id.slice(0,2)}-foto-${n}.jpg`,data:fotos[n-1]};
+   try{await dl.save(f)}catch(e){if(e?.code!=='rate_limited')throw e;await espera(4000);await dl.save(f)}
+   ya.add(n);await espera(350)}
+  b.textContent='Listo, volver a bajar';nota.textContent='Las 8 fotos bajadas. '+copia+' Abre Instagram.'}
+ catch{const q=8-ya.size;b.textContent=`Continuar, faltan ${q}`;nota.textContent=copia+` Se ha parado y faltan ${q} fotos. Pulsa otra vez para seguir.`}
+ ocupado=false};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p)return todo(b);
+ if(b.dataset.t){try{await navigator.clipboard.writeText(b.dataset.t);avisa(b,'Copiado')}catch{const r=document.createRange();r.selectNodeContents(b.previousElementSibling.querySelector('span'));const s=getSelection();s.removeAllRanges();s.addRange(r);avisa(b,'Cópialo a mano')}}
+ else if(b.dataset.f&&dl&&!ocupado){try{const r=await fetch(b.dataset.f);if(!r.ok)throw 0;await dl.save({filename:'relikt-'+b.dataset.f.split('/').pop(),data:await r.blob()});avisa(b,'Guardada')}catch{avisa(b,'No se ha guardado')}}});
+document.addEventListener('change',e=>{if(e.target.type==='checkbox')try{localStorage.setItem(e.target.id,e.target.checked?'1':'0')}catch{}});
+window.claude?.use?.('downloads').then(d=>{if(d){dl=d;document.querySelectorAll('[data-f]').forEach(b=>b.hidden=false)}}).catch(()=>{});
+}</script></body></html>
